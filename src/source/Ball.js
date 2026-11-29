@@ -1,9 +1,8 @@
 import { BALL, GAME, PADDLE } from '../Breakout_consts.js';
 
 export default class Ball extends Phaser.GameObjects.Arc {
-  constructor(scene) {
-    super(scene, GAME.width / 2, GAME.height / 2, BALL.radius, 0, 360, false, BALL.color);
-
+  constructor(scene, x = GAME.width / 2, y = GAME.height / 2) {
+    super(scene, x, y, BALL.radius, 0, 360, false, BALL.color);
     scene.add.existing(this);
     scene.physics.add.existing(this);
 

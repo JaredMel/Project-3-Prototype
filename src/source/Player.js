@@ -1,4 +1,4 @@
-import { CENTIPEDE, PLAYER } from '../Breakout_consts.js';
+import { CENTIPEDE, PLAYER, POWER } from '../Breakout_consts.js';
 import Segment from './Segment.js';
 
 const TRAIL_STEP = 2;
@@ -15,6 +15,7 @@ export default class Player {
       w: 'W', a: 'A', s: 'S', d: 'D',
     });
     this.graceLeft = 0;
+    this.powerLeft = 0;
 
     this.trail = [];
     for (let k = 0; k <= PLAYER.length * CENTIPEDE.size; k += TRAIL_STEP) {
@@ -37,6 +38,9 @@ export default class Player {
   get invulnerable() {
     return this.graceLeft > 0;
   }
+  get powered() {
+  return this.powerLeft > 0;
+}
 
   update(delta) {
     const k = this.keys;
@@ -57,6 +61,11 @@ export default class Player {
     this.graceLeft = Math.max(0, this.graceLeft - delta);
     const alpha = this.invulnerable && Math.floor(this.graceLeft / 100) % 2 ? 0.3 : 1;
     this.segments.forEach((s) => s.setAlpha(alpha));
+    
+    // flash purple while powered up
+    this.powerLeft = Math.max(0, this.powerLeft - delta);
+    const purple = this.powered && Math.floor(this.powerLeft / POWER.flashMs) % 2 === 0;
+    this.segments.forEach((s) => s.setFillStyle(purple ? POWER.purpleColor : CENTIPEDE.color));
   }
 
   moveHead(mx, my) {
@@ -88,6 +97,11 @@ export default class Player {
     return true;
   }
 
+
+  startPower() {
+    this.powerLeft = POWER.durationMs;
+  }
+  
   startGrace() {
     this.graceLeft = PLAYER.graceMs;
   }
