@@ -1,4 +1,4 @@
-import { CENTIPEDE, GAME, PLAYER, MUSHROOM, BALL} from '../Breakout_consts.js';
+import { CENTIPEDE, GAME, PLAYER, MUSHROOM, BALL, POWER, SCORE} from '../Breakout_consts.js';
 import Player from '../source/Player.js';
 import Ball from '../source/Ball.js';
 import Centipede from '../source/Centipede.js';
@@ -12,9 +12,9 @@ let winLoseConfig = {
 };
 
 const FIELD_TOP = 20;
-const MUSHROOM_SPAWN_CHANCE = 0.025; // 2.5% chance of spawning a mushroom in each cell
 const TIME_AMOUNT = 120000; // 2 minutes in milliseconds
 const GAME_AUTO_CORRECT_CHANCE = 0.5; // 50% chance of auto-correcting the ball's path each collision
+const MUSHROOM_SPAWN_CHANCE = 0.0375; // ava increased
 
 export default class SampleScene extends Phaser.Scene {
   constructor() {
@@ -40,6 +40,7 @@ export default class SampleScene extends Phaser.Scene {
     // Repeatedly used values
     let centerwidth = GAME.width / 2;
     let centerheight = GAME.height / 2;
+    this.gameOver = false;
     
     // Let the ball leave through the bottom; every other edge bounces.
     this.physics.world.setBoundsCollision(true, true, true, true);
@@ -54,39 +55,30 @@ export default class SampleScene extends Phaser.Scene {
       this.playerGroup,
       { x: GAME.width / 2, y: GAME.height - PLAYER.bottomMargin },
       { minX: half, maxX: GAME.width - half, minY: half, maxY: GAME.height - half },
-      this.mushroomGroup
+      null
     );
 
     // Enemy
-    this.ball = new Ball(this, GAME.width / 2, GAME.height / 4);
-    this.time.delayedCall(BALL.startDelayMs, () => this.ball.launch());
+    this.balls = this.add.group();
+    this.spawnBall(GAME.width / 3, GAME.height / 4);
+    this.spawnBall((GAME.width * 2) / 3, GAME.height / 4);
 
-    this.physics.add.collider(this.ball, this.playerGroup, (ball, segment) => {
-      ball.bounceOff(segment);
-      this.playerHit();
+    this.physics.add.collider(this.balls, this.playerGroup, (ball, segment) => {
+      this.ballHitPlayer(ball, segment);
     });
 
     // this.path = this.createPath();
     this.segmentGroup = this.physics.add.staticGroup();
-  
-    //this.centipedes = [Centipede.spawn(this, this.path, this.segmentGroup)];
 
-    this.physics.add.collider(this.ball, this.paddle, () => {
-      this.ball.bounceOffPaddle(this.paddle);
-      this.playRandomBounce();
-    });
-    this.physics.add.collider(this.ball, this.segmentGroup, (ball, segment) => {
+    this.physics.add.collider(this.balls, this.segmentGroup, (ball, segment) => {
       this.hitSegment(segment);
     });
-    this.physics.add.collider(this.ball, this.mushroomGroup, (ball, mushroom) => {
+    this.physics.add.collider(this.balls, this.mushroomGroup, (ball, mushroom) => {
       this.hitMushroom(mushroom);
       if (Math.random() < GAME_AUTO_CORRECT_CHANCE) {
         this.physics.moveToObject(this.ball, this.player.head, BALL.speed);
       }
     });
-
-    this.input.on('pointerdown', () => this.ball.launch());
-    this.input.keyboard.on('keydown-SPACE', () => this.ball.launch());
 
     this.createMap();
     this.score = 0;
@@ -96,6 +88,7 @@ export default class SampleScene extends Phaser.Scene {
     this.winloseScreen = this.add.rectangle(centerwidth, centerheight, centerwidth, centerheight, 0x00ff22, 0.5).setOrigin(0.5, 0.5).setVisible(false);
     this.winText = this.add.text(centerwidth, centerheight, 'You Win!', winLoseConfig).setOrigin(0.5, 0.5).setVisible(false);
     this.loseText = this.add.text(centerwidth, centerheight, 'You Lose!', winLoseConfig).setOrigin(0.5, 0.5).setVisible(false);
+        this.finalScoreText = this.add.text(centerwidth, centerheight - 60, '', { fontSize: '32px', fill: '#ffffff', align: 'center' }).setOrigin(0.5, 0.5).setVisible(false); //ava added for final score display
     this.resetButton = this.makeButton(centerwidth, centerheight + 60, 'Reset', () => { this.scene.restart() }).setVisible(false)
 
     this.mushroomSpawner = new Mushroom(this, {
@@ -120,7 +113,9 @@ export default class SampleScene extends Phaser.Scene {
   }
 
   update(time, delta) {
+    if (this.gameOver) return;
     this.player.update(delta);
+    this.eatMushrooms();
 
     this.scoreText.setText(Phaser.Math.CeilTo(this.clock.getRemainingSeconds()));
 
@@ -231,6 +226,8 @@ export default class SampleScene extends Phaser.Scene {
 
   createMushroom(x, y) {
     const mushroom = this.add.sprite(x, y, 'mushroom');
+    mushroom.isPurple = Math.random() < POWER.purpleChance;
+    if (mushroom.isPurple) mushroom.setTintFill(POWER.purpleColor);
     this.mushroomGroup.add(mushroom);
   }
 
@@ -239,10 +236,16 @@ export default class SampleScene extends Phaser.Scene {
     const near = (o) => Math.abs(o.x - x) < clear && Math.abs(o.y - y) < clear;
     return !this.mushroomGroup.getChildren().some((m) => Math.abs(m.x - x) < 1 && Math.abs(m.y - y) < 1)
       && !this.player.segments.some(near)
-      && !near(this.ball);
+      && !this.balls.getChildren().some(near);
   }
 
   hitMushroom(mushroom) {
+      if (mushroom.isPurple) {
+        const { x, y } = mushroom;
+        this.time.delayedCall(0, () => {
+          for (let i = 0; i < POWER.extraBalls; i++) this.spawnBall(x, y);
+      });
+    }
     const destroyed = mushroom.destroy();
     this.mushroomGroup.remove(mushroom);
 
@@ -275,8 +278,68 @@ export default class SampleScene extends Phaser.Scene {
     if (this.player.invulnerable) return;
     this.player.startGrace();
     if (!this.player.loseBlock()) {
-      this.scene.restart();
+      this.endGame(false);
     }
+  }
+    spawnBall(x, y) {
+    if (this.balls.getLength() >= POWER.maxBalls) return null;
+    const ball = new Ball(this, x, y);
+    this.balls.add(ball);
+    this.time.delayedCall(BALL.startDelayMs, () => {
+      if (ball.active) ball.launch();
+    });
+    return ball;
+  }
+
+  ballHitPlayer(ball, segment) {
+    if (this.player.powered) {
+      this.eatBall(ball);
+      return;
+    }
+    ball.bounceOff(segment);
+    this.playerHit();
+  }
+
+  eatBall(ball) {
+    ball.destroy();
+    this.addScore(SCORE.ball);
+    this.playHit();
+    if (this.balls.getLength() === 0) {
+      this.endGame(true);
+    }
+  }
+
+  eatMushrooms() {
+    const head = this.player.head;
+    const reach = CENTIPEDE.size * 0.75;
+    for (const mushroom of this.mushroomGroup.getChildren().slice()) {
+      if (Math.abs(mushroom.x - head.x) < reach && Math.abs(mushroom.y - head.y) < reach) {
+        if (mushroom.isPurple) {
+          this.player.startPower();
+          this.addScore(SCORE.purple);
+        } else {
+          this.addScore(SCORE.mushroom);
+        }
+        mushroom.destroy();
+        this.playHit();
+      }
+    }
+  }
+
+  addScore(points) {
+    this.score += points;
+    this.scoreText.setText(this.score.toString().padStart(5, '0'));
+  }
+
+  endGame(won) {
+    if (this.gameOver) return;
+    this.gameOver = true;
+    this.physics.pause();
+    this.mushroomSpawner.stop();
+    this.winloseScreen.setVisible(true);
+    (won ? this.winText : this.loseText).setVisible(true);
+    this.finalScoreText.setText('Score: ' + this.score).setVisible(true);
+    this.resetButton.setVisible(true);
   }
 
   playRandomBounce() {
