@@ -16,6 +16,8 @@ export const BALL = {
   speed: 360,
   color: 0xffffff,
   maxBounceAngle: 60, // max + or - degrees from vertical when hitting paddle edge
+  startDelayMs: 1000,
+  minVertical: 0.4,
 };
 
 export const CENTIPEDE = {
@@ -27,10 +29,10 @@ export const CENTIPEDE = {
 };
 
 export const MUSHROOM = {
-  size: 20,        // mushroom size in px
-  points: 1,       // points per mushroom hit
-  spawnMs: 2000,   
-  maxCount: 60,
+  size: 20,// mushroom size in px
+  points: 1, // points per mushroom hit
+  spawnMs: 1000,  // ava increased  
+  maxCount: 100, // ava increased too
 }
 
 export const PLAYER = {
@@ -39,4 +41,19 @@ export const PLAYER = {
   bottomMargin: 40,   
   color: 0x4fc3f7,
   graceMs: 1000,
+};
+
+export const POWER = {
+  purpleChance: 0.10,
+  purpleColor: 0xb04dff,
+  durationMs: 5000,
+  flashMs: 150,
+  extraBalls: 2,
+  maxBalls: 12,
+};
+
+export const SCORE = {
+  mushroom: 10,
+  purple: 25,
+  ball: 50,
 };
