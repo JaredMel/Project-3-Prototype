@@ -29,7 +29,7 @@ export default class Player {
       this.addSprite(segment, i === 0 ? SKIN.headKey : SKIN.bodyKey);
       this.segments.push(segment);
     }
-    
+
     this.place();
     this.look(0);
   }
@@ -50,6 +50,7 @@ export default class Player {
     const sprite = this.scene.add.sprite(0, 0, key).setDepth(SKIN.depth);
     sprite.setScale(CENTIPEDE.size / Math.max(sprite.width, sprite.height)); // fit one segment
     sprite.baseColor = segment.fillColor; // the segment's normal colour
+    sprite.setTint(sprite.baseColor);
     sprite.aimed = false;                 // has it been pointed anywhere yet?
 
     segment.setVisible(false);
@@ -76,12 +77,19 @@ export default class Player {
     // Blink while invulnerable.
     this.graceLeft = Math.max(0, this.graceLeft - delta);
     const alpha = this.invulnerable && Math.floor(this.graceLeft / 100) % 2 ? 0.3 : 1;
-    this.segments.forEach((s) => s.setAlpha(alpha));
-    
+    // this.segments.forEach((s) => s.setAlpha(alpha));
+
     // flash purple while powered up
     this.powerLeft = Math.max(0, this.powerLeft - delta);
     const purple = this.powered && Math.floor(this.powerLeft / POWER.flashMs) % 2 === 0;
-    this.segments.forEach((s) => s.setTint(purple ? POWER.purpleColor : CENTIPEDE.color));
+
+    this.segments.forEach((s) => {
+      s.setAlpha(alpha);
+      if (s.sprite) {
+        s.sprite.setAlpha(alpha);
+        s.sprite.setTint(purple ? POWER.purpleColor : CENTIPEDE.color);
+      }
+    });
 
     this.look(delta);
   }
@@ -91,8 +99,8 @@ export default class Player {
       const sprite = segment.sprite;
       sprite.setPosition(segment.x, segment.y);
       sprite.setAlpha(segment.alpha);
-      if (segment.fillColor !== sprite.baseColor) sprite.setTintFill(segment.fillColor);
-      else sprite.clearTint();
+      //if (segment.fillColor !== sprite.baseColor) sprite.setTintFill(segment.fillColor);
+      //else sprite.clearTint();
 
       const heading = this.headingAt(i);
       if (heading === null) return; // not moving here: keep facing the same way
@@ -133,7 +141,7 @@ export default class Player {
     if (!this.obstacles) return true;
     const r = HEAD_BOX / 2;
     const overlaps = (right, up, b) =>
-      right+ r > b.left && right - r < b.right && up + r > b.top && up - r < b.bottom;
+      right + r > b.left && right - r < b.right && up + r > b.top && up - r < b.bottom;
 
     for (const obstacle of this.obstacles.getChildren()) {
       const b = obstacle.body;
@@ -146,7 +154,7 @@ export default class Player {
   startPower() {
     this.powerLeft = POWER.durationMs;
   }
-  
+
   startGrace() {
     this.graceLeft = PLAYER.graceMs;
   }
