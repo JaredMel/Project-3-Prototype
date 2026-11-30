@@ -18,13 +18,14 @@ export const BALL = {
   maxBounceAngle: 60, // max + or - degrees from vertical when hitting paddle edge
   startDelayMs: 1000,
   minVertical: 0.4,
+  count: 1,            // number of balls in play at once
 };
 
 export const CENTIPEDE = {
   size: 20,        // segment size in px
   length: 12,      // segments in the first centipede
   speed: 220,      // pixels per second along the path
-  color: 0x00FFFF, // this is easily replacible with sprites
+  color: 0xff00b0, // this is easily replacible with sprites
   points: 10,       // points per segment hit
 };
 

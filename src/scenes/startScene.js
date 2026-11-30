@@ -5,6 +5,9 @@ export class Start extends Phaser.Scene {
         super("startScene")
     }
 
+    // ========================
+    // PRELOAD
+    // ========================
     preload() {
         //sprites
         this.load.image('mushroom', './assets/mushroom.png');
@@ -13,13 +16,16 @@ export class Start extends Phaser.Scene {
         //audio assets
         this.load.audio('click', './assets/sfx/click.wav');
         this.load.audio('hit', './assets/sfx/hit.wav');
-        this.load.audio('ball_Loss', './assets/sfx/loss.wav');
+        this.load.audio('ball_Loss', './assets/sfx/Loss.wav');
         this.load.audio('bounce1', './assets/sfx/bounce.wav');
         this.load.audio('bounce2', './assets/sfx/bounce2.wav');
         this.load.audio('bounce3', './assets/sfx/bounce3.wav');
         this.load.audio('bounce4', './assets/sfx/bounce4.wav');
     }
 
+    // ========================
+    // CREATE
+    // ========================
     create() {
         // MENU
         // CSS for the Menu Text
@@ -35,7 +41,16 @@ export class Start extends Phaser.Scene {
         let buttonConfig = {
             fontFamily: "Courier",
             color: "#00FF00",
-            fontSize: "28px",  
+            fontSize: "28px",
+        }
+
+        let musicConfig = {
+            mute: false,
+            volume: 0.5,
+            rate: 1,
+            detune: 0,
+            seek: 0,
+            delay: 0
         }
 
         // display menu text
@@ -46,6 +61,9 @@ export class Start extends Phaser.Scene {
         this.keySPACE = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE);
     }
 
+    // ========================
+    // UPDATE
+    // ========================
     update() {
         console.log("Currently on Start Scene")
         if (Phaser.Input.Keyboard.JustDown(this.keySPACE)) {
