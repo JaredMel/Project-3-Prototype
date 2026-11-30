@@ -139,7 +139,7 @@ export default class Play extends Phaser.Scene {
       .setInteractive({ useHandCursor: true })
     button.on('pointerover', () => button.setColor('#666666')) // when not hovering
     button.on('pointerout', () => button.setColor('#ff0000')) // when hovering
-    button.on('pointerdown', () => { this.sound.play('click', { volume: 0.5 }); }) // when clicking, play sound
+    button.on('pointerdown', () => { this.sound.play('click', musicConfig); }) // when clicking, play sound
     button.on('pointerdown', onClick)
     return button
   }
@@ -305,10 +305,10 @@ export default class Play extends Phaser.Scene {
   playRandomBounce() {
     const bounceSounds = ['bounce1', 'bounce2', 'bounce3', 'bounce4'];
     const randomBounce = bounceSounds[Math.floor(Math.random() * bounceSounds.length)];
-    this.sound.play(randomBounce, { volume: 0.5 });
+    this.sound.play(randomBounce, musicConfig);
   }
 
   playHit() {
-    this.sound.play('hit', { volume: 0.5 });
+    this.sound.play('hit', musicConfig);
   }
 }
