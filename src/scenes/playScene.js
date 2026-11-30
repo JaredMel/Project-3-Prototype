@@ -11,6 +11,15 @@ let winLoseConfig = {
   align: "center",
 };
 
+let musicConfig = {
+  mute: false,
+  volume: 0.25,
+  rate: 1,
+  detune: 0,
+  seek: 0,
+  delay: 0
+}
+
 const FIELD_TOP = 20;
 const MUSHROOM_SPAWN_CHANCE = 0.025; // 2.5% chance of spawning a mushroom in each cell
 
@@ -48,16 +57,13 @@ export class Play extends Phaser.Scene {
     this.ball = this.addBall();
     this.time.delayedCall(BALL.startDelayMs, () => this.ball.launch());
 
-    this.physics.add.collider(this.balls, this.playerGroup, (ball, segment) => {
-      ball.bounceOff(segment);
-      this.playerHit();
-    });
-
     // ========================
     // PHYSICS COLLISIONS
     // ========================
-    this.physics.add.collider(this.balls, this.segmentGroup, (ball, segment) => {
-      this.hitSegment(segment);
+    this.physics.add.collider(this.balls, this.playerGroup, (ball, segment) => {
+      ball.bounceOff(segment);
+      this.playerHit();
+      this.playHit();
     });
     this.physics.add.collider(this.balls, this.mushroomGroup, (ball, mushroom) => {
       this.hitMushroom(mushroom);
@@ -72,8 +78,8 @@ export class Play extends Phaser.Scene {
     // ========================
     //UI
     // ========================
-    this.score = 0;
-    this.scoreText = this.add.text(centerwidth - 10, 10, '00000', { fontSize: '28px', fill: '#ff0000', Align: 'center' }).setOrigin(0.5, 0);
+    var elapsed = this.time.delayedCall(2000, [], this);
+    this.timerUI = this.add.text(centerwidth - 10, 10, '${timer.elapsed() / 1000}', { fontSize: '28px', fill: '#ff0000', Align: 'center' }).setOrigin(0.5, 0);
 
     // Win/Lose screen overlay and text
     this.winloseScreen = this.add.rectangle(centerwidth, centerheight, centerwidth, centerheight, 0x00ff22, 0.5).setOrigin(0.5, 0.5).setVisible(false);
@@ -93,10 +99,16 @@ export class Play extends Phaser.Scene {
       create: (x, y) => this.createMushroom(x, y),
     });
     this.mushroomSpawner.start();
+
+    //=========================
+    // GAME OVER STATE
+    //=========================
+    this.gameOver = false;
   }
 
   update(time, delta) {
     this.player.update(delta);
+    // Game-in-Session
   }
 
   // Standard Button
@@ -116,26 +128,6 @@ export class Play extends Phaser.Scene {
   //========================
   // GAME FUNCTIONS
   //======================== 
-  hitSegment(segment) {
-    const centipede = segment.centipede;
-    const spawned = centipede.hit(segment);
-
-    if (spawned) this.centipedes.push(spawned);
-    if (centipede.isDead) {
-      this.centipedes = this.centipedes.filter((c) => c !== centipede);
-    }
-
-    if (this.centipedes.length === 0) {
-      this.physics.pause(); // all centipedes destroyed
-      this.winloseScreen.setVisible(true);
-      this.winText.setVisible(true);
-      this.resetButton.setVisible(true);
-      this.score += 100; // bonus for clearing all centipedes
-    }
-    this.playHit();
-    this.score += CENTIPEDE.points;
-    this.scoreText.setText(this.score.toString().padStart(5, '0'));
-  }
 
   createMushroom(x, y, randomPowerUp) {
     // default mushroom
@@ -172,7 +164,6 @@ export class Play extends Phaser.Scene {
     this.mushroomGroup.remove(mushroom);
 
     this.playRandomBounce();
-    this.scoreText.setText(this.score.toString().padStart(5, '0'));
   }
 
   createMap() {
@@ -222,10 +213,10 @@ export class Play extends Phaser.Scene {
   playRandomBounce() {
     const bounceSounds = ['bounce1', 'bounce2', 'bounce3', 'bounce4'];
     const randomBounce = bounceSounds[Math.floor(Math.random() * bounceSounds.length)];
-    this.sound.play(randomBounce, { volume: 0.5 });
+    this.sound.play(randomBounce, musicConfig);
   }
 
   playHit() {
-    this.sound.play('hit', { volume: 0.5 });
+    this.sound.play('hit', musicConfig);
   }
 }

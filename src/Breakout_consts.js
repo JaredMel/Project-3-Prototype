@@ -23,7 +23,7 @@ export const CENTIPEDE = {
   size: 20,        // segment size in px
   length: 12,      // segments in the first centipede
   speed: 220,      // pixels per second along the path
-  color: 0xffffff, // this is easily replacible with sprites
+  color: 0xff00b0, // this is easily replacible with sprites
   points: 10,       // points per segment hit
 };
 

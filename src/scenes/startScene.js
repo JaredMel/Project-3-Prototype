@@ -41,7 +41,16 @@ export class Start extends Phaser.Scene {
         let buttonConfig = {
             fontFamily: "Courier",
             color: "#00FF00",
-            fontSize: "28px",  
+            fontSize: "28px",
+        }
+
+        let musicConfig = {
+            mute: false,
+            volume: 0.5,
+            rate: 1,
+            detune: 0,
+            seek: 0,
+            delay: 0
         }
 
         // display menu text
