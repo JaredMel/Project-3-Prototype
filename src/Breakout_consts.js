@@ -24,7 +24,7 @@ export const CENTIPEDE = {
   size: 20,        // segment size in px
   length: 12,      // segments in the first centipede
   speed: 220,      // pixels per second along the path
-  color: 0xffffff, // this is easily replacible with sprites
+  color: 0x00FFFF, // this is easily replacible with sprites
   points: 10,       // points per segment hit
 };
 
@@ -33,13 +33,24 @@ export const MUSHROOM = {
   points: 1, // points per mushroom hit
   spawnMs: 1000,  // ava increased  
   maxCount: 100, // ava increased too
-}
+  textures: ['mushroom1', 'mushroom2', 'mushroom3'],
+  hitCooldownMs: 100,
+};
+
+// How the player's centipede is drawn.
+export const SKIN = {
+  headKey: 'centipede_head',
+  bodyKey: 'centipede_body',
+  facing: 0,      
+  turnRate: 14,   
+  depth: 1,       
+};
 
 export const PLAYER = {
   length: 6,          
   speed: 260,         
   bottomMargin: 40,   
-  color: 0x4fc3f7,
+  color: 0x00FFFF,
   graceMs: 1000,
 };
 

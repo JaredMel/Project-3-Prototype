@@ -1,4 +1,4 @@
-import { CENTIPEDE, PLAYER, POWER } from '../Breakout_consts.js';
+import { CENTIPEDE, PLAYER, POWER, SKIN } from '../Breakout_consts.js';
 import Segment from './Segment.js';
 
 const TRAIL_STEP = 2;
@@ -26,9 +26,12 @@ export default class Player {
     for (let i = 0; i < PLAYER.length; i++) {
       const segment = new Segment(scene, 0, PLAYER.color);
       group.add(segment);
+      this.addSprite(segment, i === 0 ? SKIN.headKey : SKIN.bodyKey);
       this.segments.push(segment);
     }
+    
     this.place();
+    this.look(0);
   }
 
   get head() {
@@ -38,9 +41,22 @@ export default class Player {
   get invulnerable() {
     return this.graceLeft > 0;
   }
+
   get powered() {
-  return this.powerLeft > 0;
-}
+    return this.powerLeft > 0;
+  }
+
+  addSprite(segment, key) {
+    const sprite = this.scene.add.sprite(0, 0, key).setDepth(SKIN.depth);
+    sprite.setScale(CENTIPEDE.size / Math.max(sprite.width, sprite.height)); // fit one segment
+    sprite.baseColor = segment.fillColor; // the segment's normal colour
+    sprite.aimed = false;                 // has it been pointed anywhere yet?
+
+    segment.setVisible(false);
+    segment.sprite = sprite;
+    // The sprite goes whenever its segment does (lost off the back, scene restart).
+    segment.once(Phaser.GameObjects.Events.DESTROY, () => sprite.destroy());
+  }
 
   update(delta) {
     const k = this.keys;
@@ -66,6 +82,35 @@ export default class Player {
     this.powerLeft = Math.max(0, this.powerLeft - delta);
     const purple = this.powered && Math.floor(this.powerLeft / POWER.flashMs) % 2 === 0;
     this.segments.forEach((s) => s.setFillStyle(purple ? POWER.purpleColor : CENTIPEDE.color));
+
+    this.look(delta);
+  }
+
+  look(delta) {
+    this.segments.forEach((segment, i) => {
+      const sprite = segment.sprite;
+      sprite.setPosition(segment.x, segment.y);
+      sprite.setAlpha(segment.alpha);
+      if (segment.fillColor !== sprite.baseColor) sprite.setTintFill(segment.fillColor);
+      else sprite.clearTint();
+
+      const heading = this.headingAt(i);
+      if (heading === null) return; // not moving here: keep facing the same way
+      const goal = heading - Phaser.Math.DegToRad(SKIN.facing);
+      sprite.rotation = sprite.aimed
+        ? Phaser.Math.Angle.RotateTo(sprite.rotation, goal, (SKIN.turnRate * delta) / 1000)
+        : goal;
+      sprite.aimed = true;
+    });
+  }
+
+  headingAt(i) {
+    const s = this.segments;
+    const behind = s[Math.min(i + 1, s.length - 1)];
+    const ahead = s[Math.max(i - 1, 0)];
+    const dx = ahead.x - behind.x;
+    const dy = ahead.y - behind.y;
+    return Math.hypot(dx, dy) < 0.5 ? null : Math.atan2(dy, dx);
   }
 
   moveHead(mx, my) {
