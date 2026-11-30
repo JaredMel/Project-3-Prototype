@@ -81,7 +81,7 @@ export default class Player {
     // flash purple while powered up
     this.powerLeft = Math.max(0, this.powerLeft - delta);
     const purple = this.powered && Math.floor(this.powerLeft / POWER.flashMs) % 2 === 0;
-    this.segments.forEach((s) => s.setFillStyle(purple ? POWER.purpleColor : CENTIPEDE.color));
+    this.segments.forEach((s) => s.setTint(purple ? POWER.purpleColor : CENTIPEDE.color));
 
     this.look(delta);
   }
