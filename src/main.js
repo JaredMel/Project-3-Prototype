@@ -3,7 +3,7 @@
 // Citations: 
 //
 import { GAME } from './Breakout_consts.js';
-import { Start } from './scenes/StartScene.js';
+import { Start } from './scenes/startScene.js';
 import { Play } from './scenes/playScene.js';
 
 let config = {

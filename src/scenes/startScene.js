@@ -1,4 +1,4 @@
-import { GAME } from '../Breakout_consts.js';
+//import { GAME } from '../Breakout_consts.js';
 
 export class Start extends Phaser.Scene {
     constructor() {
@@ -8,20 +8,27 @@ export class Start extends Phaser.Scene {
     // ========================
     // PRELOAD
     // ========================
-    preload() {
-        //sprites
-        this.load.image('mushroom', './assets/mushroom.png');
-        this.load.image('centipede', './assets/centipede.png');
+      preload() {
+    //sprites
+    // this.load.image('mushroom', './assets/mushroom.png');
+    // this.load.image('centipede', './assets/centipede.png');
 
-        //audio assets
-        this.load.audio('click', './assets/sfx/click.wav');
-        this.load.audio('hit', './assets/sfx/hit.wav');
-        this.load.audio('ball_Loss', './assets/sfx/Loss.wav');
-        this.load.audio('bounce1', './assets/sfx/bounce.wav');
-        this.load.audio('bounce2', './assets/sfx/bounce2.wav');
-        this.load.audio('bounce3', './assets/sfx/bounce3.wav');
-        this.load.audio('bounce4', './assets/sfx/bounce4.wav');
-    }
+    this.load.image('mushroom1', './assets/Mushroom1.png');
+    this.load.image('mushroom2', './assets/Mushroom2.png');
+    this.load.image('mushroom3', './assets/Mushroom3.png');
+
+    this.load.image('centipede_head', './assets/Centipede_head.png');
+    this.load.image('centipede_body', './assets/Centipede_body.png');
+
+    //audio assets
+    this.load.audio('click', './assets/sfx/click.wav');
+    this.load.audio('hit', './assets/sfx/hit.wav');
+    this.load.audio('ball_Loss', './assets/sfx/Loss.wav');
+    this.load.audio('bounce1', './assets/sfx/bounce.wav');
+    this.load.audio('bounce2', './assets/sfx/bounce2.wav');
+    this.load.audio('bounce3', './assets/sfx/bounce3.wav');
+    this.load.audio('bounce4', './assets/sfx/bounce4.wav');
+  }
 
     // ========================
     // CREATE
