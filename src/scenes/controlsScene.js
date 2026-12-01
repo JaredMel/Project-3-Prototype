@@ -47,8 +47,9 @@ export default class Controls extends Phaser.Scene {
         // CONTROLS
         this.sceneTitle = this.add.text(centerwidth, centerheight - 375 , 'Controls', headerConfig)
             .setOrigin(0.5);
-        this.controlsTxt = this.add.text(centerwidth, centerheight - 300, 'Move with \n WASD or Arrow Keys', bodyConfig)
-            .setOrigin(0.5);
+        this.controlsTxt = this.add.text(centerwidth, centerheight - 300,
+            'Move with \n WASD or Arrow Keys',
+            bodyConfig).setOrigin(0.5);
 
         // SCORING
         this.scoreHeader = this.add.text(centerwidth, centerheight - 175, 'Goal', headerConfig)
