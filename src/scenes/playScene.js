@@ -5,8 +5,8 @@ import Centipede from '../source/Centipede.js';
 import Mushroom from '../source/Mushroom.js';
 
 let winLoseConfig = {
-  //fontFamily: "arcade",
-  fontSize: "48px",
+  fontFamily: "Courier",
+  fontSize: "38px",
   fill: " #ff0000",
   align: "center",
 };
@@ -78,8 +78,15 @@ export default class Play extends Phaser.Scene {
     // ========================
     // UI
     // ========================
+    this.scoreHeader = this.add.text(centerwidth + 225, 15, 'Score', winLoseConfig)
+      .setOrigin(0.5, 0);
+    this.scoreTxt = this.add.text(centerwidth + 100, 15, '00000', winLoseConfig)
+      .setOrigin(0.5, 0);
     this.score = 0;
-    this.scoreText = this.add.text(centerwidth - 10, 10, '00000', { fontSize: '28px', fill: '#ff0000', Align: 'center' }).setOrigin(0.5, 0);
+
+    this.timerHeader = this.add.text(centerwidth - 275, 15, 'Time', winLoseConfig)
+    this.timerText = this.add.text(centerwidth - 125, 15, '00000', winLoseConfig)
+      .setOrigin(0.5, 0);
 
     // Win/Lose screen overlay and text
     this.winloseScreen = this.add.rectangle(centerwidth, centerheight, centerwidth, centerheight, 0x00ff22, 0.5).setOrigin(0.5, 0.5).setVisible(false).setDepth(10);
@@ -118,8 +125,8 @@ export default class Play extends Phaser.Scene {
     this.player.update(delta);
     this.eatMushrooms();
 
-    this.scoreText.setText(Phaser.Math.CeilTo(this.clock.getRemainingSeconds()));
-
+    this.timerText.setText(Phaser.Math.CeilTo(this.clock.getRemainingSeconds()));
+    this.scoreTxt.setText(this.score.toString().padStart(5, '0'));
   }
 
   // Standard Button
@@ -156,12 +163,13 @@ export default class Play extends Phaser.Scene {
     }
     this.playHit();
     this.score += CENTIPEDE.points;
-    this.scoreText.setText(this.score.toString().padStart(5, '0'));
+    this.timerText.setText(this.score.toString().padStart(5, '0'));
   }
 
   createMushroom(x, y) {
     // default mushroom
-    const mushroom = this.add.sprite(x, y, MUSHROOM.textures[0]).setTint(0x00FFFF).setScale(1.15);
+    const mushroom = this.add.sprite(x, y, MUSHROOM.textures[0])
+      .setTint(0x00FFFF).setScale(1.15);
     mushroom.hits = 0;
     mushroom.lastHit = -Infinity;
 
@@ -201,15 +209,15 @@ export default class Play extends Phaser.Scene {
     }
     this.playRandomBounce();
     // this.score += MUSHROOM.points;
-    this.scoreText.setText(this.score.toString().padStart(5, '0'));
+    this.timerText.setText(this.score.toString().padStart(5, '0'));
   }
 
   createMap() {
     // Create a grid of mushrooms with random placement
-    const rows = 40;
+    const rows = 38;
     const cols = 29;
     let x = 10;
-    let y = 30;
+    let y = 70;
     let map = Array.from({ length: rows }, () => Array.from({ length: cols }, () => false));
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
@@ -279,7 +287,7 @@ export default class Play extends Phaser.Scene {
 
   addScore(points) {
     this.score += points;
-    this.scoreText.setText(this.score.toString().padStart(5, '0'));
+    this.timerText.setText(this.score.toString().padStart(5, '0'));
   }
 
   endGame(won) {
