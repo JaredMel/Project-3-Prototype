@@ -1,4 +1,4 @@
-import { CENTIPEDE, GAME, PLAYER, MUSHROOM, BALL, POWER, SCORE } from '../Breakout_consts.js';
+import { CENTIPEDE, GAME, PLAYER, MUSHROOM, BALL, POWER, SCORE, MUSIC_CONFIG } from '../Breakout_consts.js';
 import Player from '../source/Player.js';
 import Ball from '../source/Ball.js';
 import Centipede from '../source/Centipede.js';
@@ -10,15 +10,6 @@ let winLoseConfig = {
   fill: " #ff0000",
   align: "center",
 };
-
-let musicConfig = {
-  mute: false,
-  volume: 0.25,
-  rate: 1,
-  detune: 0,
-  seek: 0,
-  delay: 0
-}
 
 const FIELD_TOP = 20;
 const TIME_AMOUNT = 120000; // 2 minutes in milliseconds
@@ -139,7 +130,7 @@ export default class Play extends Phaser.Scene {
       .setInteractive({ useHandCursor: true })
     button.on('pointerover', () => button.setColor('#666666')) // when not hovering
     button.on('pointerout', () => button.setColor('#ff0000')) // when hovering
-    button.on('pointerdown', () => { this.sound.play('click', musicConfig); }) // when clicking, play sound
+    button.on('pointerdown', () => { this.sound.play('click', MUSIC_CONFIG); }) // when clicking, play sound
     button.on('pointerdown', onClick)
     return button
   }
@@ -305,10 +296,10 @@ export default class Play extends Phaser.Scene {
   playRandomBounce() {
     const bounceSounds = ['bounce1', 'bounce2', 'bounce3', 'bounce4'];
     const randomBounce = bounceSounds[Math.floor(Math.random() * bounceSounds.length)];
-    this.sound.play(randomBounce, musicConfig);
+    this.sound.play(randomBounce, MUSIC_CONFIG);
   }
 
   playHit() {
-    this.sound.play('hit', musicConfig);
+    this.sound.play('hit', MUSIC_CONFIG);
   }
 }

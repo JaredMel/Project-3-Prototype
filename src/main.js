@@ -4,6 +4,7 @@
 //
 import { GAME } from './Breakout_consts.js';
 import Start from './scenes/startScene.js';
+import Controls from './scenes/controlsScene.js';
 import Play from './scenes/playScene.js';
 
 let config = {
@@ -12,7 +13,7 @@ let config = {
     width: GAME.width,
     height: GAME.height,
     backgroundColor: '#1b1b2f',
-    scene: [ Start, Play ],
+    scene: [ Start, Controls, Play ],
     scale: {
         mode: Phaser.Scale.FIT,
         autoCenter: Phaser.Scale.CENTER_BOTH

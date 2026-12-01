@@ -69,3 +69,12 @@ export const SCORE = {
   purple: 25,
   ball: 50,
 };
+
+export const MUSIC_CONFIG = {
+    mute: false,
+    volume: 0.5,
+    rate: 1,
+    detune: 0,
+    seek: 0,
+    delay: 0
+}

@@ -1,9 +1,29 @@
-import { GAME } from '../Breakout_consts.js';
+import { GAME, MUSIC_CONFIG } from '../Breakout_consts.js';
+
+// MENU
+// CSS for the Menu Text
+let menuConfig = {
+    fontFamily: "Courier",
+    fontSize: "48px",
+    color: "#00FF00",
+    align: "center",
+    padding: { top: 5, bottom: 5 },
+    fixedWidth: 0
+}
+
+let buttonConfig = {
+    fontFamily: "Courier",
+    color: "#00FF00", 
+    fontSize: "28px",
+}
+
 
 export default class Start extends Phaser.Scene {
     constructor() {
         super("startScene")
     }
+
+
 
     // ========================
     // PRELOAD
@@ -34,31 +54,6 @@ export default class Start extends Phaser.Scene {
     // CREATE
     // ========================
     create() {
-        // MENU
-        // CSS for the Menu Text
-        let menuConfig = {
-            fontFamily: "Courier",
-            fontSize: "48px",
-            color: "#00FF00",
-            align: "center",
-            padding: { top: 5, bottom: 5 },
-            fixedWidth: 0
-        }
-
-        let buttonConfig = {
-            fontFamily: "Courier",
-            color: "#00FF00",
-            fontSize: "28px",
-        }
-
-        let musicConfig = {
-            mute: false,
-            volume: 0.5,
-            rate: 1,
-            detune: 0,
-            seek: 0,
-            delay: 0
-        }
 
         // display menu text
         this.title = this.add.text(GAME.width / 2, GAME.height / 2 - 100, 'Team 28 - TSA', menuConfig).setOrigin(0.5);
@@ -74,9 +69,9 @@ export default class Start extends Phaser.Scene {
     update() {
         console.log("Currently on Start Scene")
         if (Phaser.Input.Keyboard.JustDown(this.keySPACE)) {
-            this.sound.play('click', { volume: 0.5 });
-            this.scene.start('playScene');
-            console.log("Switching to Play Scene")
+            this.sound.play('click', MUSIC_CONFIG);
+            this.scene.start('controlsScene');
+            console.log("Switching to Controls Scene")
         }
     }
 }
