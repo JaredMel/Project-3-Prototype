@@ -94,14 +94,14 @@ export default class Play extends Phaser.Scene {
 
     this.mushroomSpawner = new Mushroom(this, {
       cell: CENTIPEDE.size,
-      origin: { x: CENTIPEDE.size / 2, y: FIELD_TOP + CENTIPEDE.size / 2 },
-      cols: Math.floor(GAME.width / CENTIPEDE.size),
-      rows: Math.floor((GAME.height - FIELD_TOP) / CENTIPEDE.size),
+      origin: { x: CENTIPEDE.size / 2, y: FIELD_TOP + CENTIPEDE.size / 2 + 40}, // top-left corner of the grid
+      cols: Math.floor(GAME.width / CENTIPEDE.size),                            // number of columns in the grid
+      rows: Math.floor(((GAME.height - FIELD_TOP) / CENTIPEDE.size) - 2),       // number of rows in the grid
       intervalMs: MUSHROOM.spawnMs,
       maxCount: MUSHROOM.maxCount,
-      count: () => this.mushroomGroup.getLength(),
-      isFree: (x, y) => this.isMushroomSpotFree(x, y),
-      create: (x, y) => this.createMushroom(x, y),
+      count: () => this.mushroomGroup.getLength(),      // current number of mushrooms
+      isFree: (x, y) => this.isMushroomSpotFree(x, y),  // check if a spot is free for a new mushroom
+      create: (x, y) => this.createMushroom(x, y),      // create a new mushroom at the specified position
     });
     this.mushroomSpawner.start();
 
