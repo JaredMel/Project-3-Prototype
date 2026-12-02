@@ -34,12 +34,15 @@ export default class Play extends Phaser.Scene {
 
     // Player
     const half = CENTIPEDE.size / 2;
+    const uiHeight = 55;
+
     this.playerGroup = this.physics.add.staticGroup();
     this.player = new Player(
       this,
       this.playerGroup,
       { x: GAME.width / 2, y: GAME.height - PLAYER.bottomMargin },
-      { minX: half, maxX: GAME.width - half, minY: half, maxY: GAME.height - half },
+      { minX: half, maxX: GAME.width - half, 
+        minY: uiHeight + half, maxY: GAME.height - half },
       null
     );
 
@@ -56,10 +59,12 @@ export default class Play extends Phaser.Scene {
     // ========================
     // PHYSICS COLLISIONS
     // ========================
-    this.uiBox = this.add.rectangle(0, 0, GAME.width, 55, 0x000000, 0.5)
-      .setOrigin(0, 0).setVisible(false).setDepth(10); 
-    this.physics.add.existing(this.uiBox, true); // true for static body
     this.segmentGroup = this.physics.add.staticGroup();
+    const uiBox = this.add.rectangle(0, 0, GAME.width, 55, 0x000000, 0.5)
+      .setOrigin(0, 0).setVisible(true);
+    this.physics.add.existing(uiBox, false);
+    uiBox.body.setImmovable(true);
+    uiBox.body.allowGravity = false;
 
     this.physics.add.collider(this.balls, this.segmentGroup, (ball, segment) => {
       this.hitSegment(segment);
@@ -70,8 +75,8 @@ export default class Play extends Phaser.Scene {
         this.physics.moveToObject(ball, this.player.head, BALL.speed);
       }
     });
-    this.physics.add.collider(this.playerGroup, this.uiBox, (player, box) => {});
-    this.physics.add.collider(this.balls, this.uiBox, (ball, box) => {
+
+    this.physics.add.collider(this.balls, uiBox, (ball, box) => {
       ball.bounceOff(box);
     });
 
@@ -100,7 +105,7 @@ export default class Play extends Phaser.Scene {
 
     this.mushroomSpawner = new Mushroom(this, {
       cell: CENTIPEDE.size,
-      origin: { x: CENTIPEDE.size / 2, y: FIELD_TOP + CENTIPEDE.size / 2 + 40}, // top-left corner of the grid
+      origin: { x: CENTIPEDE.size / 2, y: FIELD_TOP + CENTIPEDE.size / 2 + 40 }, // top-left corner of the grid
       cols: Math.floor(GAME.width / CENTIPEDE.size),                            // number of columns in the grid
       rows: Math.floor(((GAME.height - FIELD_TOP) / CENTIPEDE.size) - 2),       // number of rows in the grid
       intervalMs: MUSHROOM.spawnMs,
