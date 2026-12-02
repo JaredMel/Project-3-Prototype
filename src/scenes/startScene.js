@@ -67,11 +67,9 @@ export default class Start extends Phaser.Scene {
     // UPDATE
     // ========================
     update() {
-        console.log("Currently on Start Scene")
         if (Phaser.Input.Keyboard.JustDown(this.keySPACE)) {
             this.sound.play('click', MUSIC_CONFIG);
             this.scene.start('controlsScene');
-            console.log("Switching to Controls Scene")
         }
     }
 }

@@ -6,8 +6,6 @@ export default class Controls extends Phaser.Scene {
     }
 
     create() {
-        console.log("Currently on Controls Scene")
-
         // CSS for the Headers
         let headerConfig = {
             fontFamily: "Courier",
@@ -84,7 +82,6 @@ export default class Controls extends Phaser.Scene {
         if (Phaser.Input.Keyboard.JustDown(this.keySPACE)) {
             this.sound.play('click', { volume: 0.2 });
             this.scene.start('playScene');
-            console.log("Switching to Play Scene")
         }
     }
 

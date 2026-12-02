@@ -22,9 +22,6 @@ export default class Play extends Phaser.Scene {
   }
 
   create() {
-    // Check scene is loaded and switched correctly - WORKING
-    // console.log("Currently on Play Scene");
-
     // Repeatedly used values
     let centerwidth = GAME.width / 2;
     let centerheight = GAME.height / 2;
