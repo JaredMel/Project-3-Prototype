@@ -53,7 +53,7 @@ export default class Controls extends Phaser.Scene {
         this.scoreHeader = this.add.text(centerwidth, centerheight - 175, 'Goal', headerConfig)
             .setOrigin(0.5);
         this.scoreTxt = this.add.text(centerwidth, centerheight - 75,
-            'Eat mushrooms for points! \n \n Balls will hit amputate you, \n Dont lose your head!',
+            'Eat mushrooms for points! \n \n Balls will amputate you, \n Dont lose your head!',
             bodyConfig).setOrigin(0.5);
         
         // TYPES
