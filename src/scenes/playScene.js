@@ -56,7 +56,9 @@ export default class Play extends Phaser.Scene {
     // ========================
     // PHYSICS COLLISIONS
     // ========================
-    // this.path = this.createPath();
+    this.uiBox = this.add.rectangle(0, 0, GAME.width, 55, 0x000000, 0.5)
+      .setOrigin(0, 0).setVisible(false).setDepth(10); 
+    this.physics.add.existing(this.uiBox, true); // true for static body
     this.segmentGroup = this.physics.add.staticGroup();
 
     this.physics.add.collider(this.balls, this.segmentGroup, (ball, segment) => {
@@ -67,6 +69,10 @@ export default class Play extends Phaser.Scene {
       if (Math.random() < GAME_AUTO_CORRECT_CHANCE) {
         this.physics.moveToObject(ball, this.player.head, BALL.speed);
       }
+    });
+    this.physics.add.collider(this.playerGroup, this.uiBox, (player, box) => {});
+    this.physics.add.collider(this.balls, this.uiBox, (ball, box) => {
+      ball.bounceOff(box);
     });
 
     // Create the Map of Mushrooms
