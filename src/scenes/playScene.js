@@ -12,7 +12,7 @@ let winLoseConfig = {
 };
 
 const FIELD_TOP = 20;
-const TIME_AMOUNT = 30000; // 2 minutes in milliseconds
+const TIME_AMOUNT = 120000; // 2 minutes in milliseconds
 const GAME_AUTO_CORRECT_CHANCE = 0.5; // 50% chance of auto-correcting the ball's path each collision
 const MUSHROOM_SPAWN_CHANCE = 0.0375; // ava increased
 
@@ -114,7 +114,8 @@ export default class Play extends Phaser.Scene {
 
       this.sound.play('ball_Loss', MUSIC_CONFIG);
       this.winloseScreen.setVisible(true);
-      this.winText.setVisible(true);
+      this.loseText.setVisible(true);
+      this.finalScoreText.setText('Score: ' + this.score).setVisible(true);
       this.resetButton.setVisible(true);
     }, null, this);
   }
@@ -289,7 +290,6 @@ export default class Play extends Phaser.Scene {
 
   addScore(points) {
     this.score += points;
-    this.timerText.setText(this.score.toString().padStart(5, '0'));
   }
 
   endGame(won) {
