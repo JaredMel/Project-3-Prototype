@@ -1,8 +1,11 @@
-import { GAME } from '../Breakout_consts.js';
+import { GAME, MUSIC_CONFIG } from '../Breakout_consts.js';
 
 export default class Controls extends Phaser.Scene {
     constructor() {
         super('controlsScene');
+    }
+    init(data) {
+        this.fromPause = data.fromPause || 'false';
     }
 
     create() {
@@ -25,17 +28,17 @@ export default class Controls extends Phaser.Scene {
         }
 
         // ANIMATION
-        this.anims .create({
+        this.anims.create({
             key: 'mushroomAnim',
-            frames:[
-                { key: 'mushroom1', duration: 500},
-                { key: 'mushroom2', duration: 500},
-                { key: 'mushroom3', duration: 500}, 
+            frames: [
+                { key: 'mushroom1', duration: 500 },
+                { key: 'mushroom2', duration: 500 },
+                { key: 'mushroom3', duration: 500 },
             ],
             frameRate: 10,
             repeat: -1
         });
-        
+
 
         // Common Use Variables
         let centerwidth = GAME.width / 2;
@@ -43,7 +46,7 @@ export default class Controls extends Phaser.Scene {
         this.gameOver = false;
 
         // CONTROLS
-        this.sceneTitle = this.add.text(centerwidth, centerheight - 375 , 'Controls', headerConfig)
+        this.sceneTitle = this.add.text(centerwidth, centerheight - 375, 'Controls', headerConfig)
             .setOrigin(0.5);
         this.controlsTxt = this.add.text(centerwidth, centerheight - 300,
             'Move with \n WASD or Arrow Keys',
@@ -55,7 +58,7 @@ export default class Controls extends Phaser.Scene {
         this.scoreTxt = this.add.text(centerwidth, centerheight - 75,
             'Eat mushrooms for points! \n \n Balls will amputate you, \n Dont lose your head!',
             bodyConfig).setOrigin(0.5);
-        
+
         // TYPES
         this.typesHeader = this.add.text(centerwidth, centerheight + 75, ' Mushrooms Types', headerConfig)
             .setOrigin(0.5);
@@ -74,14 +77,20 @@ export default class Controls extends Phaser.Scene {
             '50pts - Purple \n\n Ball spawns another Ball \n\n You are indestructable',
             bodyConfig).setOrigin(0.5);
 
-            //define keys
+        //define keys
         this.keySPACE = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE);
     }
 
     update() {
         if (Phaser.Input.Keyboard.JustDown(this.keySPACE)) {
-            this.sound.play('click', { volume: 0.2 });
-            this.scene.start('playScene');
+            this.sound.play('click', MUSIC_CONFIG);
+            if(this.fromPause === 'true') {
+                this.scene.stop();
+                this.scene.setVisible(true, 'playScene');
+                this.scene.resume('playScene');
+            } else {
+                this.scene.start('playScene');
+            }
         }
     }
 

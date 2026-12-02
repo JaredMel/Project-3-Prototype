@@ -41,8 +41,10 @@ export default class Play extends Phaser.Scene {
       this,
       this.playerGroup,
       { x: GAME.width / 2, y: GAME.height - PLAYER.bottomMargin },
-      { minX: half, maxX: GAME.width - half, 
-        minY: uiHeight + half, maxY: GAME.height - half },
+      {
+        minX: half, maxX: GAME.width - half,
+        minY: uiHeight + half, maxY: GAME.height - half
+      },
       null
     );
 
@@ -129,6 +131,17 @@ export default class Play extends Phaser.Scene {
       this.finalScoreText.setText('Score: ' + this.score).setVisible(true);
       this.resetButton.setVisible(true);
     }, null, this);
+
+    // ========================
+    // PAUSE
+    // ========================
+    this.keySPACE = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE);
+    this.keySPACE.on('down', () => {
+      this.sound.play('click', MUSIC_CONFIG);
+      this.scene.setVisible(false);
+      this.scene.pause();
+      this.scene.launch('controlsScene', { fromPause: 'true'});
+    });
   }
 
   update(time, delta) {
