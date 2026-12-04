@@ -13,6 +13,7 @@ let config = {
     width: GAME.width,
     height: GAME.height,
     backgroundColor: '#1b1b2f',
+    pixelArt: true,
     scene: [ Start, Controls, Play ],
     scale: {
         mode: Phaser.Scale.FIT,
