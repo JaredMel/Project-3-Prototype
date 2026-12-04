@@ -1,4 +1,4 @@
-import { GAME, MUSHROOM } from '../Breakout_consts.js';
+import { GAME, MUSHROOM, MUSIC_CONFIG } from '../Breakout_consts.js';
 
 export default class Controls extends Phaser.Scene {
     constructor() {
