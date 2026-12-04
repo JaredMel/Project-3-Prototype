@@ -103,9 +103,9 @@ export default class Player {
       //else sprite.clearTint();
 
       const heading = this.headingAt(i);
-      if (heading === null) return; // not moving here: keep facing the same way
+      if (heading === null) return; // no rotation if the segment is stationary
       const goal = heading - Phaser.Math.DegToRad(SKIN.facing);
-      sprite.rotation = sprite.aimed
+      sprite.rotation = sprite.aimed 
         ? Phaser.Math.Angle.RotateTo(sprite.rotation, goal, (SKIN.turnRate * delta) / 1000)
         : goal;
       sprite.aimed = true;

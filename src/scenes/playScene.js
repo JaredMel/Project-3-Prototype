@@ -195,7 +195,7 @@ export default class Play extends Phaser.Scene {
 
   createMushroom(x, y) {
     // default mushroom
-    const mushroom = this.add.sprite(x, y, MUSHROOM.textures[0])
+    const mushroom = this.add.sprite(x, y, MUSHROOM.texture, MUSHROOM.frames[0])
       .setTint(0x00FFFF).setScale(1.15);
     mushroom.hits = 0;
     mushroom.lastHit = -Infinity;
@@ -226,9 +226,9 @@ export default class Play extends Phaser.Scene {
       });
       mushroom.destroy();
       this.mushroomGroup.remove(mushroom);
-    } else if (mushroom.hits < MUSHROOM.textures.length) {
+    } else if (mushroom.hits < MUSHROOM.frames.length) {
       // Damaged but still standing: show the next, more broken sprite.
-      mushroom.setTexture(MUSHROOM.textures[mushroom.hits]);
+      mushroom.setFrame(MUSHROOM.frames[mushroom.hits]);
       mushroom.body.updateFromGameObject();
     } else {
       mushroom.destroy();
