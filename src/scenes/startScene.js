@@ -33,12 +33,12 @@ export default class Start extends Phaser.Scene {
         // this.load.image('mushroom', './assets/mushroom.png');
         // this.load.image('centipede', './assets/centipede.png');
 
-        this.load.image('mushroom1', './assets/Mushroom1.png');
-        this.load.image('mushroom2', './assets/Mushroom2.png');
-        this.load.image('mushroom3', './assets/Mushroom3.png');
+        this.load.image('mushroom1', './assets/mushroom1.png');
+        this.load.image('mushroom2', './assets/mushroom2.png');
+        this.load.image('mushroom3', './assets/mushroom3.png');
 
-        this.load.image('centipede_head', './assets/Centipede_head.png');
-        this.load.image('centipede_body', './assets/Centipede_body.png');
+        this.load.image('centipede_head', './assets/centipede_head.png');
+        this.load.image('centipede_body', './assets/centipede_body.png');
 
         //audio assets
         this.load.audio('click', './assets/sfx/click.wav');
