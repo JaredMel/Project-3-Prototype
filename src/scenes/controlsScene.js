@@ -1,4 +1,4 @@
-import { GAME } from '../Breakout_consts.js';
+import { GAME, MUSHROOM } from '../Breakout_consts.js';
 
 export default class Controls extends Phaser.Scene {
     constructor() {
@@ -27,12 +27,10 @@ export default class Controls extends Phaser.Scene {
         // ANIMATION
         this.anims .create({
             key: 'mushroomAnim',
-            frames:[
-                { key: 'mushroom1', duration: 500},
-                { key: 'mushroom2', duration: 500},
-                { key: 'mushroom3', duration: 500}, 
-            ],
-            frameRate: 10,
+            frames: this.anims.generateFrameNumbers(MUSHROOM.texture, {
+                frames: MUSHROOM.frames 
+            }),
+            frameRate: 3,
             repeat: -1
         });
         
@@ -60,7 +58,7 @@ export default class Controls extends Phaser.Scene {
         this.typesHeader = this.add.text(centerwidth, centerheight + 75, ' Mushrooms Types', headerConfig)
             .setOrigin(0.5);
         // Normal Mushroom Sprite
-        const normalMushroom = this.add.sprite(centerwidth - 205, centerheight + 135, 'mushroom1')
+        const normalMushroom = this.add.sprite(centerwidth - 205, centerheight + 135, 'mushrooms', 0)
             .setScale(2).setOrigin(0.5).setTint(0x00FFFF);
         normalMushroom.anims.play('mushroomAnim');
         this.normalMushroomTxt = this.add.text(centerwidth + 1, centerheight + 160,
@@ -68,7 +66,7 @@ export default class Controls extends Phaser.Scene {
             bodyConfig).setOrigin(0.5);
 
         // Power Mushroom Sprite
-        const purpleMushroom = this.add.sprite(centerwidth - 205, centerheight + 275, 'mushroom1')
+        const purpleMushroom = this.add.sprite(centerwidth - 205, centerheight + 275, 'mushrooms', 0)
             .setScale(2).setOrigin(0.5).setTint(0xb04dff);
         this.purpleMushroomTxt = this.add.text(centerwidth + 1, centerheight + 325,
             '50pts - Purple \n\n Ball spawns another Ball \n\n You are indestructable',

@@ -34,9 +34,10 @@ export const MUSHROOM = {
   points: 1, // points per mushroom hit
   spawnMs: 1000,  // ava increased  
   maxCount: 100, // ava increased too
-  textures: ['mushroom1', 'mushroom2', 'mushroom3'],
+  texture: 'mushrooms', // spritesheet key
+  frames: [0, 1, 2], // spritesheet frames for mushrooms
   hitCooldownMs: 100,
-};
+};  
 
 // How the player's centipede is drawn.
 export const SKIN = {
